@@ -71,7 +71,7 @@
   }
   function render(children) { app.replaceChildren.apply(app, shell(children)); window.scrollTo(0, 0); }
   function back(n) { var p = n.parent; return h('div', null, h('a', { class: 'back', href: p ? '#/n/' + p.id : '#/' }, '› ', p ? p.name : 'الرئيسية')); }
-  function linkRows(items) { return h.apply(null, ['div', null].concat(items.map(function (i) { return h('a', { class: 'row', href: i.href }, h('span', null, h('span', { class: 'row-name', text: i.name }), i.detail ? h('span', { class: 'row-detail', text: i.detail }) : null), h('span', { class: 'chev', text: '‹' })); }))); }
+  function linkRows(items) { return h.apply(null, ['div', null].concat(items.map(function (i) { return h(i.href ? 'a' : 'div', i.href ? { class: 'row', href: i.href } : { class: 'row' }, h('span', null, h('span', { class: 'row-name', text: i.name }), i.detail ? h('span', { class: 'row-detail', text: i.detail }) : null), i.href ? h('span', { class: 'chev', text: '‹' }) : null); }))); }
 
   function home() {
     var results = h('div'); var input = h('input', { class: 'search', type: 'search', placeholder: 'ابحثي عن مادة', 'aria-label': 'ابحثي عن مادة' });
@@ -187,13 +187,13 @@
     { name: 'تيسير فتح المبدي', detail: 'الحديث' },
     { name: 'اللباب في شرح الكتاب لعبد الغني الميداني', detail: 'الفقه الحنفي' },
     { name: 'التحفة السنية بشرح المقدمة الآجرومية', detail: 'النحو' },
-    { name: 'دروس التصريف', detail: 'الصرف' }
+    { name: 'دروس التصريف', detail: 'الصرف، محمد محيي الدين عبد الحميد' }
   ] };
   function books(n) {
     if (!n) return home();
     var list = BOOKS[n.id] || [];
     var kids = [h('h1', { text: '\uD83D\uDCDA الكتب المقررة' }), h('p', { class: 'fact', text: crumb(n) ? crumb(n) : n.name })];
-    if (list.length) kids.push(linkRows(list.map(function (b) { return { name: b.name, detail: b.detail, href: b.url || '#/books/' + n.id }; })));
+    if (list.length) kids.push(linkRows(list.map(function (b) { return { name: b.name, detail: b.detail, href: b.url || null }; })));
     else kids.push(h('p', { class: 'note', text: 'الكتب المقررة للمستوى ده هتتضاف هنا قريبًا.' }));
     kids.push(h('div', null, h('a', { class: 'back', href: '#/n/' + n.id }, '› ', n.name)));
     render(kids);

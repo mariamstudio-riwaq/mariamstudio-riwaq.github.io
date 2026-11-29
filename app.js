@@ -180,7 +180,15 @@
   }
 
   // Required books per level. Only verified titles go here: { levelId: [{ name: '', detail: '' }] }
-  var BOOKS = {};
+  var BOOKS = { 's1-l1': [
+    { name: 'البرهان في تجويد القرآن', detail: 'التجويد' },
+    { name: 'تحفة الأطفال مع الشرح', detail: 'التجويد' },
+    { name: 'تفسير جزء عم للشيخ أحمد شاكر', detail: 'التفسير' },
+    { name: 'تيسير فتح المبدي', detail: 'الحديث' },
+    { name: 'اللباب في شرح الكتاب لعبد الغني الميداني', detail: 'الفقه الحنفي' },
+    { name: 'التحفة السنية بشرح المقدمة الآجرومية', detail: 'النحو' },
+    { name: 'دروس التصريف', detail: 'الصرف' }
+  ] };
   function books(n) {
     if (!n) return home();
     var list = BOOKS[n.id] || [];

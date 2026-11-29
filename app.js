@@ -77,14 +77,14 @@
   function linkRows(items) { return h.apply(null, ['div', null].concat(items.map(function (i) { return h(i.href ? 'a' : 'div', i.href ? { class: 'row', href: i.href } : { class: 'row' }, h('span', null, h('span', { class: 'row-name', text: i.name }), i.detail ? h('span', { class: 'row-detail', text: i.detail }) : null), i.href ? h('span', { class: 'chev', text: '‹' }) : null); }))); }
 
   function home() {
-    var results = h('div'); var input = h('input', { class: 'search', type: 'search', placeholder: 'ابحثي عن مادة', 'aria-label': 'ابحثي عن مادة' });
+    var results = h('div'); var input = h('input', { class: 'search', type: 'search', placeholder: 'ابحث عن مادة', 'aria-label': 'ابحث عن مادة' });
     input.addEventListener('input', function () {
       var q = input.value.trim(); results.replaceChildren();
       if (!q) return;
       var r = searchable.filter(function (n) { return n.name.indexOf(q) >= 0; });
       results.appendChild(r.length ? linkRows(r.map(function (n) { return { name: n.name, href: '#/n/' + n.id, detail: crumb(n) }; })) : h('p', { class: 'empty', text: 'مفيش مادة بالاسم ده.' }));
     });
-    render([h('label', { class: 'label' }, 'ابحثي عن مادة'), input, results,
+    render([h('label', { class: 'label' }, 'ابحث عن مادة'), input, results,
       h.apply(null, ['div', { class: 'stages' }].concat(stages.map(function (s) { return h('a', { class: 'stage', href: '#/n/' + s.id }, h('img', { class: 'stage-edge', src: 'edge.jpg', alt: '' }), h('span', { class: 'stage-name', text: s.name }), h('span', { class: 'stage-desc', text: s.children.map(function (l) { return l.name; }).join(s.id === 's3' ? ' · ' : ' و') })); }))),
       h('p', { class: 'note', text: 'نسخة قيد الإعداد، والمحتوى هيتضاف تباعًا. مبادرة مستقلة مش تابعة للأزهر.' })]);
   }

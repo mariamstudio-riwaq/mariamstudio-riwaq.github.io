@@ -133,7 +133,7 @@
         if (!items.length) box.appendChild(h('p', { class: 'empty', text: 'لسه مفيش محتوى هنا. بيتضاف تباعًا من مصادره.' }));
         items.forEach(function (it) {
           var u = safeUrl(it.url);
-          var el = h(u ? 'a' : 'div', u ? { class: 'item', href: u, target: '_blank', rel: 'noopener noreferrer' } : { class: 'item' }, h('b', { text: it.title }), it.detail ? h('span', { class: 'row-detail', text: it.detail }) : null, u ? h('small', { text: u }) : null);
+          var el = h(u ? 'a' : 'div', u ? { class: 'item', href: u, target: '_blank', rel: 'noopener noreferrer' } : { class: 'item' }, h('b', { text: it.title }), it.detail ? h('span', { class: 'row-detail', text: it.detail }) : null, u && !/\.pdf($|\?)/i.test(u) ? h('small', { text: u }) : null);
           if (isOwner()) {
             var wrap = h('div', null, el, h('div', { class: 'owner-row' },
               h('button', { class: 'btn ghost small', type: 'button', onclick: function () {

@@ -20,6 +20,8 @@
   });
   var all = [], byId = {};
   stages.forEach(function (s) { (function walk(n, p) { n.parent = p; all.push(n); byId[n.id] = n; (n.children || []).forEach(function (c) { walk(c, n); }); })(s, null); });
+ var legacy = {};
+ all.forEach(function (n) { var p = n.parent; if (!p || !n.subject) return; var i = p.children.indexOf(n); n.lk = p.subject ? p.lk + '-m' + i : p.id + '-s' + i; legacy[n.lk] = n; }); // old position-based ids, kept so earlier links still open
   var crumb = function (n) { var o = []; for (var p = n.parent; p; p = p.parent) o.push(p.name); return o.join(' · '); };
   var searchable = all.filter(function (n) { return n.subject; });
 
@@ -205,7 +207,7 @@
     if (hs === '#/about') return about();
     if (hs === '#/admin') return admin();
     if (hs.indexOf('#/books/') === 0) return books(byId[hs.slice(8)]);
-    if (hs.indexOf('#/n/') === 0) return node(byId[hs.slice(4)]);
+    if (hs.indexOf('#/n/') === 0) { var want = hs.slice(4), tgt = byId[want] || legacy[want]; if (tgt && !byId[want] && history.replaceState) history.replaceState(null, '', '#/n/' + tgt.id); return node(tgt); }
     home();
   }
   window.addEventListener('hashchange', route);

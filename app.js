@@ -173,14 +173,29 @@
     if (n.children) {
       var kids = [h('h1', { text: n.name })]; var c = crumb(n); if (c) kids.push(h('p', { class: 'fact', text: c }));
       if (stageNote[n.id]) kids.push(h('p', { class: 'note', text: stageNote[n.id] }));
-      kids.push(linkRows(n.children.map(function (x) { return { name: x.name, href: '#/n/' + x.id }; }))); kids.push(back(n)); render(kids);
+      var rows = n.children.map(function (x) { return { name: x.name, href: '#/n/' + x.id }; });
+      if (/-l\d$/.test(n.id)) rows.unshift({ name: '\uD83D\uDCDA الكتب المقررة', detail: 'الكتب اللي علينا ندرسها في ' + n.name, href: '#/books/' + n.id });
+      kids.push(linkRows(rows)); kids.push(back(n)); render(kids);
     } else leaf(n);
+  }
+
+  // Required books per level. Only verified titles go here: { levelId: [{ name: '', detail: '' }] }
+  var BOOKS = {};
+  function books(n) {
+    if (!n) return home();
+    var list = BOOKS[n.id] || [];
+    var kids = [h('h1', { text: '\uD83D\uDCDA الكتب المقررة' }), h('p', { class: 'fact', text: crumb(n) ? crumb(n) : n.name })];
+    if (list.length) kids.push(linkRows(list.map(function (b) { return { name: b.name, detail: b.detail, href: b.url || '#/books/' + n.id }; })));
+    else kids.push(h('p', { class: 'note', text: 'الكتب المقررة للمستوى ده هتتضاف هنا قريبًا.' }));
+    kids.push(h('div', null, h('a', { class: 'back', href: '#/n/' + n.id }, '› ', n.name)));
+    render(kids);
   }
 
   function route() {
     var hs = location.hash || '#/';
     if (hs === '#/about') return about();
     if (hs === '#/admin') return admin();
+    if (hs.indexOf('#/books/') === 0) return books(byId[hs.slice(8)]);
     if (hs.indexOf('#/n/') === 0) return node(byId[hs.slice(4)]);
     home();
   }

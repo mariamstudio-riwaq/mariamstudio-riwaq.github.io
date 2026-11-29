@@ -21,7 +21,7 @@
   var all = [], byId = {};
   stages.forEach(function (s) { (function walk(n, p) { n.parent = p; all.push(n); byId[n.id] = n; (n.children || []).forEach(function (c) { walk(c, n); }); })(s, null); });
  var legacy = {};
- all.forEach(function (n) { var p = n.parent; if (!p || !n.subject) return; var i = p.children.indexOf(n); n.lk = p.subject ? p.lk + '-m' + i : p.id + '-s' + i; legacy[n.lk] = n; }); // old position-based ids, kept so earlier links still open
+ legacy['s1-l1-s3'] = byId['s1-l1-1nka5hd']; // only the one link already sent (Hadith); other old position ids are ambiguous across earlier trees, so they are not mapped // old position-based ids, kept so earlier links still open
   var crumb = function (n) { var o = []; for (var p = n.parent; p; p = p.parent) o.push(p.name); return o.join(' · '); };
   var searchable = all.filter(function (n) { return n.subject; });
 

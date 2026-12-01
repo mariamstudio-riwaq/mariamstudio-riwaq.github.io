@@ -135,7 +135,7 @@
       .filter(function (w) { return w.length > 1 && STOP.indexOf(' ' + w + ' ') < 0; });
   }
   // index file names as uploaded (the upload tool adds a numeric prefix)
-  var IDXN = { aqeedah: '4-aqeedah', books: '5-books', fiqh: '6-fiqh', hadith: '7-hadith', nahw: '8-nahw', tafsir: '9-tafsir', tajweed: '10-tajweed' };
+  var IDXN = { aqeedah: '4-aqeedah', books: '1-books', fiqh: '2-fiqh', hadith: '7-hadith', nahw: '8-nahw', tafsir: '9-tafsir', tajweed: '10-tajweed' };
   var shards = {};
   function loadShard(f) {
     if (!shards[f]) {

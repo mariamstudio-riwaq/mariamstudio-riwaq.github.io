@@ -72,8 +72,11 @@
   function toggleDone(id) { if (done[id]) delete done[id]; else { done[id] = 1; markDay(); } lsSet('sanad.done', done); }
   function bump(k) { lsSet(k, (lsGet(k, 0) || 0) + 1); }
 
+  // ملازم ومحاضرات بتنزل مع التطبيق نفسه (مش في القاعدة): بتتدمج مع القائمة على الجهاز
+  var EXTRA = [{"id":"x-01","subject_id":"s1-l1-1bpio7d","kind":"exams","title":"أسئلة على جزء عمّ (١)","detail":"أسئلة مقالية","url":"https://mariamstudio-riwaq.github.io/files/notes/1-tafsir-juzamm-questions-1.pdf"},{"id":"x-02","subject_id":"s1-l1-1bpio7d","kind":"exams","title":"أسئلة سورة النبأ","detail":"د. شعبان","url":"https://mariamstudio-riwaq.github.io/files/notes/2-tafsir-nabaa-questions-shaaban.pdf"},{"id":"x-03","subject_id":"s1-l1-dubwyb-m2","kind":"lectures","title":"أحكام المسح على الخفين","detail":"من متن الرسالة لابن أبي زيد القيرواني","url":"https://mariamstudio-riwaq.github.io/files/notes/3-maliki-masah-khuffayn.pdf"},{"id":"x-04","subject_id":"s1-l1-1bpio7d","kind":"exams","title":"تدريبات سورة النبأ","detail":null,"url":"https://mariamstudio-riwaq.github.io/files/notes/4-tafsir-nabaa-drills.pdf"},{"id":"x-05","subject_id":"s1-l1-dubwyb-m2","kind":"summaries","title":"ملخص الفقه المالكي","detail":null,"url":"https://mariamstudio-riwaq.github.io/files/notes/5-maliki-summary.pdf"},{"id":"x-06","subject_id":"s1-l1-dubwyb-m2","kind":"lectures","title":"العمل في الصلوات","detail":"من الإحرام إلى قراءة الركعة الثانية - من متن الرسالة","url":"https://mariamstudio-riwaq.github.io/files/notes/6-maliki-prayer-actions.pdf"},{"id":"x-07","subject_id":"s1-l1-dubwyb-m2","kind":"lectures","title":"أحكام الأذان والإقامة","detail":"من متن الرسالة لابن أبي زيد القيرواني","url":"https://mariamstudio-riwaq.github.io/files/notes/7-maliki-adhan-iqama.pdf"},{"id":"x-08","subject_id":"s1-l1-1bpio7d","kind":"exams","title":"أسئلة على جزء عمّ (٢)","detail":"د. شعبان محمد عطية","url":"https://mariamstudio-riwaq.github.io/files/notes/8-tafsir-juzamm-questions-2.pdf"},{"id":"x-09","subject_id":"s1-l2-1p29c63","kind":"exams","title":"أسئلة في السيرة النبوية","detail":null,"url":"https://mariamstudio-riwaq.github.io/files/notes/9-seerah-questions.pdf"},{"id":"x-10","subject_id":"s1-l1-dubwyb-m2","kind":"lectures","title":"أوقات الصلوات الخمس وأسماؤها","detail":"من متن الرسالة لابن أبي زيد القيرواني","url":"https://mariamstudio-riwaq.github.io/files/notes/10-maliki-prayer-times.pdf"},{"id":"x-11","subject_id":"s1-l1-dubwyb-m2","kind":"lectures","title":"صفة الوضوء وسننه وفرائضه","detail":"مع الاستنجاء والاستجمار - من متن الرسالة","url":"https://mariamstudio-riwaq.github.io/files/notes/11-maliki-wudu.pdf"},{"id":"x-12","subject_id":"s1-l1-dubwyb-m2","kind":"lectures","title":"أحكام التيمم","detail":"من متن الرسالة لابن أبي زيد القيرواني","url":"https://mariamstudio-riwaq.github.io/files/notes/12-maliki-tayammum.pdf"},{"id":"x-13","subject_id":"s1-l1-1bpio7d","kind":"exams","title":"إجابات أسئلة سورة النازعات","detail":null,"url":"https://mariamstudio-riwaq.github.io/files/notes/13-tafsir-naziat-answers.pdf"},{"id":"x-14","subject_id":"s1-l1-1bpio7d","kind":"exams","title":"تصحيح صواب وخطأ: سورة النبأ","detail":null,"url":"https://mariamstudio-riwaq.github.io/files/notes/14-tafsir-truefalse-key.pdf"},{"id":"x-15","subject_id":"s1-l1-dubwyb-m2","kind":"lectures","title":"مقدمة المذهب المالكي وفقه الطهارة","detail":"نبذة عن الإمام مالك والمذهب","url":"https://mariamstudio-riwaq.github.io/files/notes/15-maliki-intro.pdf"},{"id":"x-16","subject_id":"s1-l1-dubwyb-m2","kind":"lectures","title":"طهارة الماء والثوب والبقعة","detail":"وما يجزئ من اللباس في الصلاة","url":"https://mariamstudio-riwaq.github.io/files/notes/16-maliki-water-clothes.pdf"},{"id":"x-17","subject_id":"s1-l1-dubwyb-m2","kind":"exams","title":"نموذج امتحان فقه الطهارة","detail":"نسخة مصوّرة","url":"https://mariamstudio-riwaq.github.io/files/notes/17-maliki-exam-model.pdf"},{"id":"x-18","subject_id":"s1-l2-1p29c63","kind":"summaries","title":"المختصر في السيرة النبوية","detail":"اختصار تهذيب سيرة ابن هشام - مسودة","url":"https://mariamstudio-riwaq.github.io/files/notes/18-seerah-mukhtasar.pdf"},{"id":"x-19","subject_id":"s1-l1-dubwyb-m2","kind":"lectures","title":"أحكام الغسل","detail":"من متن الرسالة لابن أبي زيد القيرواني","url":"https://mariamstudio-riwaq.github.io/files/notes/19-maliki-ghusl.pdf"},{"id":"x-20","subject_id":"s1-l1-1c058i5","kind":"lectures","title":"ملاحظات العقيدة","detail":"بخط اليد","url":"https://mariamstudio-riwaq.github.io/files/notes/20-aqeedah-notes-handwritten.pdf"},{"id":"x-21","subject_id":"s1-l2-zraug3","kind":"lectures","title":"ملاحظات مصطلح الحديث","detail":"بخط اليد - يفتح في Drive","url":"https://drive.google.com/file/d/1wvSnAzReXR0g80uB8OpTV9g-WfuSnCtu/view","drive":true},{"id":"x-22","subject_id":"s1-l2-1y6b9uk","kind":"lectures","title":"محاضرات تاريخ التشريع الإسلامي","detail":"د. أحمد عيد عبد الحميد - يفتح في Drive","url":"https://drive.google.com/file/d/1AidE1lc4TvUQfamo81RWvboqYjuutujs/view","drive":true,"k":"notes/tashri-lectures-ahmed-eid.pdf"},{"id":"x-23","subject_id":"s1-l2-v2wcnp","kind":"lectures","title":"محاضرة علوم القرآن","detail":"بخط اليد - يفتح في Drive","url":"https://drive.google.com/file/d/1wG18h4fHvXhgaC_LzBWIm6iAE4rtGNQc/view","drive":true},{"id":"x-24","subject_id":"s1-l1-y3bgiz","kind":"lectures","title":"محاضرة العطف والتوكيد","detail":"يفتح في Drive","url":"https://drive.google.com/file/d/1J0gm2X5d-fvRmihOhsCqszwyGi64cDK6/view","drive":true,"k":"notes/nahw-atf-tawkid-lecture.pdf"},{"id":"x-25","subject_id":"s1-l2-1p29c63","kind":"lectures","title":"محاضرة في السيرة النبوية","detail":"د. محمد رمضان خميس - يفتح في Drive","url":"https://drive.google.com/file/d/1xqmDVC04xrO2FBeucWzG8cGTOBXQNC0Q/view","drive":true,"k":"notes/seerah-lecture-khamis-2025-10-30.pdf"},{"id":"x-26","subject_id":"s1-l1-dubwyb-m1","kind":"lectures","title":"ملاحظات الفقه الشافعي","detail":"بخط اليد - يفتح في Drive","url":"https://drive.google.com/file/d/10CxsIzael4HIe9bDHg3r7Bpc6wEJ-yxH/view","drive":true}];
+  function withExtra(j) { var have = {}; (j || []).forEach(function (x) { have[x.id] = 1; }); return (j || []).concat(EXTRA.filter(function (x) { return !have[x.id]; })); }
   // all materials, fetched once per session; the last good copy is kept on the device for offline use
-  var matP = null, MAT = lsGet('sanad.mat', []);
+  var matP = null, MAT = withExtra(lsGet('sanad.mat', []));
   function fetchAllMat() {
     var out = [];
     function page(from) {
@@ -87,7 +90,7 @@
   function getAll(force) {
     if (!enabled()) return Promise.resolve(MAT);
     if (!matP || force) {
-      matP = fetchAllMat().then(function (j) { MAT = j; lsSet('sanad.mat', j); return j; }).catch(function () { matP = null; return MAT; });
+      matP = fetchAllMat().then(function (j) { MAT = withExtra(j); lsSet('sanad.mat', j); return MAT; }).catch(function () { matP = null; return MAT; });
     }
     return matP;
   }
@@ -95,21 +98,22 @@
   function studyItems(arr) { return (arr || []).filter(function (x) { return x.kind !== 'exams'; }); }
   function subjStats(arr) { var st = studyItems(arr), d = st.filter(function (x) { return isDone(x.id); }).length; return { total: st.length, done: d, finished: st.length > 0 && d === st.length }; }
   function stats(list) {
-    var g = bySubject(list), finished = 0, doneN = 0, exams = 0;
-    list.forEach(function (x) { if (isDone(x.id)) { doneN++; if (x.kind === 'exams') exams++; } });
+    var g = bySubject(list), finished = 0, doneN = 0, exams = 0, notes = 0;
+    list.forEach(function (x) { if (isDone(x.id)) { doneN++; if (x.kind === 'exams') exams++; if (x.id.slice(0, 2) === 'x-') notes++; } });
     Object.keys(g).forEach(function (k) { if (subjStats(g[k]).finished) finished++; });
-    return { done: doneN, exams: exams, finished: finished, total: list.length };
+    return { done: doneN, exams: exams, notes: notes, finished: finished, total: list.length };
   }
   var BADGES = [
     { id: 'b1', name: 'أول خطوة', desc: 'علّمت أول ملف «تم».', mark: '✓', ok: function (s) { return s.done >= 1; } },
-    { id: 'b2', name: 'ماشية صح', desc: 'خمس ملفات تمّت.', mark: '٥', ok: function (s) { return s.done >= 5; } },
+    { id: 'b2', name: 'ماشي صح', desc: 'خمس ملفات تمّت.', mark: '٥', ok: function (s) { return s.done >= 5; } },
     { id: 'b3', name: 'مثابرة', desc: 'عشرين ملفًا تمّت.', mark: '٢٠', ok: function (s) { return s.done >= 20; } },
     { id: 'b4', name: 'أنهيت مادة', desc: 'خلّصت كل دروس وملخصات مادة كاملة.', mark: '★', ok: function (s) { return s.finished >= 1; } },
     { id: 'b5', name: 'ثلاث مواد', desc: 'أنهيت ثلاث مواد.', mark: '٣', ok: function (s) { return s.finished >= 3; } },
     { id: 'b6', name: 'جرّبت امتحان', desc: 'علّمت أول امتحان «تم».', mark: '؟', ok: function (s) { return s.exams >= 1; } },
-    { id: 'b7', name: 'جاهزة للاختبار', desc: 'خمس امتحانات تمّت.', mark: '٥', ok: function (s) { return s.exams >= 5; } },
+    { id: 'b7', name: 'جاهز للاختبار', desc: 'خمس امتحانات تمّت.', mark: '٥', ok: function (s) { return s.exams >= 5; } },
     { id: 'b8', name: 'سألت سَند', desc: 'بحثت في ملفات سَند وطلعلك نتيجة.', mark: '؟', ok: function () { return lsGet('sanad.asks', 0) >= 1; } },
-    { id: 'b9', name: 'سَند معاك بلا نت', desc: 'حفظت ملفًا للقراءة بدون إنترنت.', mark: '↓', ok: function () { return Object.keys(lsGet('sanad.off', {})).length >= 1; } }
+    { id: 'b9', name: 'سَند معاك بلا نت', desc: 'حفظت ملفًا للقراءة بدون إنترنت.', mark: '↓', ok: function () { return Object.keys(lsGet('sanad.off', {})).length >= 1; } },
+    { id: 'b10', name: 'جامع الملازم', desc: 'خمس ملازم تمّت.', mark: '٥', ok: function (s) { return s.notes >= 5; } }
   ];
   function earned(s) { return BADGES.filter(function (b) { return b.ok(s); }); }
   function medalSvg(on, mark) {
@@ -125,7 +129,7 @@
   }
 
   // ---- ask Sanad: search inside the library's own files ----
-  var FOLDERS = { aqeedah: 'العقيدة', fiqh: 'الفقه', hadith: 'الحديث', nahw: 'النحو', tafsir: 'التفسير', tajweed: 'القرآن والتجويد', books: 'كتب Drive' };
+  var FOLDERS = { aqeedah: 'العقيدة', fiqh: 'الفقه', hadith: 'الحديث', nahw: 'النحو', tafsir: 'التفسير', tajweed: 'القرآن والتجويد', books: 'كتب Drive', notes: 'الملازم' };
   var STOP = ' ما هو هي هل ماذا كيف لماذا في من علي عن الي ان هذا هذه ذلك التي الذي ايه ازاي يعني ';
   function nz(t) {
     return t.replace(/[\u064B-\u065F\u0670\u0640\u200e\u200f\u202a-\u202e]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى|ی/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ک/g, 'ك');
@@ -135,7 +139,7 @@
       .filter(function (w) { return w.length > 1 && STOP.indexOf(' ' + w + ' ') < 0; });
   }
   // index file names as uploaded (the upload tool adds a numeric prefix)
-  var IDXN = { aqeedah: '4-aqeedah', books: '1-books', fiqh: '2-fiqh', hadith: '7-hadith', nahw: '8-nahw', tafsir: '9-tafsir', tajweed: '10-tajweed' };
+  var IDXN = { aqeedah: '4-aqeedah', books: '1-books', fiqh: '2-fiqh', hadith: '7-hadith', nahw: '8-nahw', tafsir: '9-tafsir', tajweed: '10-tajweed', notes: '21-notes' };
   var shards = {};
   function loadShard(f) {
     if (!shards[f]) {
@@ -177,7 +181,7 @@
     out.push(hit.text.slice(cur, b));
     return h.apply(null, ['span', { class: 'snip' }, (a > 0 ? '… ' : '')].concat(out, [b < n.length ? ' …' : '']));
   }
-  function matByFile(file) { for (var i = 0; i < MAT.length; i++) { if (MAT[i].url && MAT[i].url.slice(-(file.length + 6)) === 'files/' + file) return MAT[i]; } return null; }
+  function matByFile(file) { for (var i = 0; i < MAT.length; i++) { var m = MAT[i]; if (m.k === file) return m; if (m.url && m.url.slice(-(file.length + 6)) === 'files/' + file) return m; } return null; }
 
   // ---- offline copies of single PDFs (kept on this device only) ----
   function offKey(u) { return u; }
@@ -284,9 +288,9 @@
           var draw = function () { r.hits.slice(shown, shown + 12).forEach(function (hit) {
             var m = matByFile(hit.file), sub = m && byId[m.subject_id], bk = !m && bookByKey(hit.file), bl = bk && byId[bk.lv];
             var bu = bk ? bookUrl(bk.b) : null, ext = bk && /^https?:/.test(bu);
-            box.appendChild(h('a', { class: 'hit', href: m ? m.url + '#page=' + hit.page : (bk ? (ext ? bu : bu + '#page=' + hit.page) : 'files/' + hit.file + '#page=' + hit.page), target: '_blank', rel: 'noopener noreferrer', onclick: function () { if (m) openFile(m); } },
+            box.appendChild(h('a', { class: 'hit', href: m ? (m.drive ? m.url : m.url + '#page=' + hit.page) : (bk ? (ext ? bu : bu + '#page=' + hit.page) : 'files/' + hit.file + '#page=' + hit.page), target: '_blank', rel: 'noopener noreferrer', onclick: function () { if (m) openFile(m); } },
               h('b', { text: m ? m.title : (bk ? bk.b.name : hit.file) }),
-              h('span', { class: 'row-detail', text: (sub ? crumb(sub) + ' · ' + sub.name + ' · ' : (bk ? 'الكتب المقررة · ' + (bl ? bl.name : '') + ' · ' : FOLDERS[hit.folder] + ' · ')) + 'صفحة ' + ar(hit.page) + (bk && ext ? ' (يفتح في Drive)' : '') }),
+              h('span', { class: 'row-detail', text: (sub ? crumb(sub) + ' · ' + sub.name + ' · ' : (bk ? 'الكتب المقررة · ' + (bl ? bl.name : '') + ' · ' : FOLDERS[hit.folder] + ' · ')) + 'صفحة ' + ar(hit.page) + ((bk && ext) || (m && m.drive) ? ' (يفتح في Drive)' : '') }),
               snippet(hit, r.tk)));
           }); shown += 12; more.style.display = shown < r.hits.length ? '' : 'none'; };
           more.addEventListener('click', draw);
@@ -306,7 +310,7 @@
     });
     render([h('label', { class: 'label' }, 'اسأل سَند'), input, results, content, prog,
       h.apply(null, ['div', { class: 'stages' }].concat(stages.map(function (s) { return h('a', { class: 'stage', href: '#/n/' + s.id }, h('img', { class: 'stage-edge', src: 'edge.jpg', alt: '' }), h('span', { class: 'stage-name', text: s.name }), h('span', { class: 'stage-desc', text: s.children.map(function (l) { return l.name; }).join(s.id === 's3' ? ' · ' : ' و') })); }))),
-      h('p', { class: 'note', text: 'نسخة قيد الإعداد، والمحتوى هيتضاف تباعًا. مبادرة مستقلة مش تابعة للأزهر.' }), h('p', { class: 'note', text: 'الإصدار ٢٫٠' })]);
+      h('p', { class: 'note', text: 'نسخة قيد الإعداد، والمحتوى هيتضاف تباعًا. مبادرة مستقلة مش تابعة للأزهر.' }), h('p', { class: 'note', text: 'الإصدار ٢٫١' })]);
     getAll().then(function (l) {
       var cards = [], last = lsGet('sanad.last', null), s = stats(l);
       if (last && last.url) cards.push(h('a', { class: 'progcard resume', href: last.url, target: '_blank', rel: 'noopener noreferrer', onclick: function () { markDay(); } }, h('span', null, h('b', { text: 'كمّل من حيث وقفت' }), h('span', { class: 'row-detail', text: last.title }), h('span', { class: 'row-detail', text: subjName(last.sid) })), h('span', { class: 'chev', text: '‹' })));
@@ -405,11 +409,11 @@
         if (!items.length) box.appendChild(h('p', { class: 'empty', text: 'لسه مفيش محتوى هنا. بيتضاف تباعًا من مصادره.' }));
         items.forEach(function (it) {
           var u = safeUrl(it.url);
-          var el = h(u ? 'a' : 'div', u ? { class: 'item', href: u, target: '_blank', rel: 'noopener noreferrer', onclick: function () { openFile(it); } } : { class: 'item' }, h('b', { text: it.title }), it.detail ? h('span', { class: 'row-detail', text: it.detail }) : null, u && !/\.pdf($|\?)/i.test(u) ? h('small', { text: u }) : null);
+          var el = h(u ? 'a' : 'div', u ? { class: 'item', href: u, target: '_blank', rel: 'noopener noreferrer', onclick: function () { openFile(it); } } : { class: 'item' }, h('b', { text: it.title }), it.detail ? h('span', { class: 'row-detail', text: it.detail }) : null, u && !it.drive && !/\.pdf($|\?)/i.test(u) ? h('small', { text: u }) : null);
           var tools = u ? h('div', { class: 'item-tools' }, h('button', { class: 'tbtn' + (favs[it.id] ? ' on' : ''), type: 'button', 'aria-pressed': favs[it.id] ? 'true' : 'false', onclick: function (ev) { toggleFav(it.id); var on = !!favs[it.id]; ev.currentTarget.classList.toggle('on', on); ev.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false'); ev.currentTarget.textContent = on ? '★ في المفضلة' : '☆ المفضلة'; } }, favs[it.id] ? '★ في المفضلة' : '☆ المفضلة'), h('button', { class: 'tbtn' + (isDone(it.id) ? ' on' : ''), type: 'button', 'aria-pressed': isDone(it.id) ? 'true' : 'false', onclick: function (ev) {
               var b4 = earned(stats(MAT)).map(function (x) { return x.id; }); toggleDone(it.id); var on = isDone(it.id); ev.currentTarget.classList.toggle('on', on); ev.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false'); ev.currentTarget.textContent = on ? '✓ تم' : 'علّم تم';
-              badgeToast(b4, earned(stats(MAT))); load(); } }, isDone(it.id) ? '✓ تم' : 'علّم تم'), (function () { var sv = lsGet('sanad.off', {})[offKey(u)]; var ob = h('button', { class: 'tbtn' + (sv ? ' on' : ''), type: 'button', onclick: function () { saveOffline(u, ob); } }, sv ? 'محفوظ للأوفلاين ✓' : 'احفظ للأوفلاين'); return ob; })()) : null;
-          if (isOwner()) {
+              badgeToast(b4, earned(stats(MAT))); load(); } }, isDone(it.id) ? '✓ تم' : 'علّم تم'), (it.drive ? null : (function () { var sv = lsGet('sanad.off', {})[offKey(u)]; var ob = h('button', { class: 'tbtn' + (sv ? ' on' : ''), type: 'button', onclick: function () { saveOffline(u, ob); } }, sv ? 'محفوظ للأوفلاين ✓' : 'احفظ للأوفلاين'); return ob; })())) : null;
+          if (isOwner() && it.id.slice(0, 2) !== 'x-') {
             var wrap = h('div', null, el, tools, h('div', { class: 'owner-row' },
               h('button', { class: 'btn ghost small', type: 'button', onclick: function () {
                 if (!confirm('حذف «' + it.title + '»؟')) return;
